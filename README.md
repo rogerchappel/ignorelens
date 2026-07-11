@@ -68,6 +68,16 @@ See [`examples/ignorelens.config.json`](examples/ignorelens.config.json).
 - Does not run Docker or package lifecycle scripts.
 - Treats findings as review evidence, not proof of a secret leak.
 - Uses deterministic path sorting and stable timestamps in reports.
+## CLI Help Smoke
+
+Confirm the packaged command starts and prints its help text before relying on a release tarball or downstream automation:
+
+```bash
+npm run build
+node ./dist/src/cli.js --help
+```
+
+The command should exit successfully, print the available options, and avoid reading project files or contacting external services.
 
 ## Limitations
 
