@@ -9,16 +9,22 @@
   },
   "files": [
     "dist/src",
+    "docs",
+    "examples",
     "README.md",
     "LICENSE",
     "SECURITY.md",
     "CHANGELOG.md",
-    "CONTRIBUTING.md"
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "SUPPORT.md",
+    "RELEASE_NOTES.md"
   ],
   "scripts": {
     "check": "tsc --noEmit",
     "test": "vitest run",
     "build": "tsc",
+    "prepack": "npm run build",
     "smoke": "bash scripts/smoke.sh",
     "package:smoke": "npm pack --dry-run",
     "release:check": "npm run check && npm test && npm run build && npm run smoke && npm run package:smoke"
